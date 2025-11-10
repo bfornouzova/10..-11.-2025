@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přihláška draka</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Přihláška draka do soutěže</h1>
+        <nav>
+            <a href="index.html">O soutěži</a> |
+            <a href="prihlaska.html">Přihláška</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- FORMULÁŘ – modrý, 600px široký, s černým rámečkem -->
+        <form onsubmit="event.preventDefault(); alert('Přihláška odeslána!');">
+            <fieldset>
+                <legend>Údaje o drakovi</legend>
+
+                <label>Jméno draka:
+                    <input type="text" name="jmeno" required>
+                </label>
+
+                <label>Pohlaví:</label>
+                <label><input type="radio" name="pohlavi" value="samec" required> Samec</label>
+                <label><input type="radio" name="pohlavi" value="samice"> Samice</label>
+
+                <label>Datum narození:
+                    <input type="date" name="narozeni" required>
+                </label>
+
+                <label>Barva šupin:
+                    <input type="color" name="barva" value="#ff0000">
+                </label>
+
+                <label>Výška (v metrech):
+                    <input type="number" name="vyska" min="0" max="100" required>
+                </label>
+
+                <label>Délka ocasu (0–100 m):
+                    <input type="range" name="ocas" min="0" max="100">
+                </label>
+
+                <label>Má certifikát původu?</label>
+                <label><input type="radio" name="certifikat" value="ano" required> Ano</label>
+                <label><input type="radio" name="certifikat" value="ne"> Ne</label>
+
+                <label>Kód draka (např. CZ-48P, DE-46176B28):
+                    <input type="text" name="kod" pattern="[A-Z]{2}-[A-Z0-9]+" required>
+                </label>
+
+                <label>Obrázek draka:
+                    <input type="file" name="obrazek" accept="image/*">
+                </label>
+
+                <label>Disciplíny:
+                    <select name="discipliny" multiple size="3">
+                        <option>Nejrychlejší let</option>
+                        <option>Nejhlasitější řev</option>
+                        <option>Let mezi sopkami</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Účet soutěžícího</legend>
+
+                <label>Email (povinný):
+                    <input type="email" name="email2" required placeholder="např. drak@priklad.cz">
+                </label>
+
+                <label>Heslo (povinné):
+                    <input type="password" name="heslo" required>
+                </label>
+            </fieldset>
+
+            <div class="buttons">
+                <form action="https://formsubmit.co/bfornouzova@spskt.cz" method="POST">
+                    <input type="text" name="name" required>
+                    <input type="email" name="email" required>
+                    <button type="submit">Odeslat</button>
+               </form>
+               
+               <button type="reset">Reset</button>
+            </div>
+        </form>
+    </main>
+
+    
+</body>
+</html>
+
